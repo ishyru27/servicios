@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Arrow } from './Arrow'
 import { Choice } from './Choice'
 import { Cost } from './Cost'
 import { Footer } from './Footer'
@@ -29,14 +30,29 @@ export function App() {
             <p className="lead">{hero.name}</p>
             <h1>{hero.title}</h1>
           </div>
-          <img className="portrait" src={images.portrait} alt={ui.portraitAlt} width="980" height="1130" />
           <div className="pitch">
+            <p className="years"><strong>{hero.years}</strong> {hero.yearsLabel}</p>
             <p>{hero.text}</p>
             <div className="actions">
-              <a className="button" href="#empezar">{ui.start}</a>
-              <a className="button plain" href="#servicios">{ui.seeServices}</a>
+              <a className="button" href={link} {...whatsapp}>{ui.write}</a>
               <a className="round" href={linkedin} aria-label="LinkedIn" {...whatsapp}><LinkedIn /></a>
             </div>
+          </div>
+          <div className="cards">
+            <a className="card first" href="#servicios">
+              <span className="soft">{services[0].name}</span>
+              <strong>{hero.card}</strong>
+              <Arrow />
+            </a>
+            <a className="card photo" href="#como-trabajo" aria-label={work.title}>
+              <img src={images.meeting} alt={ui.meetingAlt} width="1000" height="1333" />
+              <Arrow />
+            </a>
+            <figure className="card quote">
+              <img src={images.face} alt="" width="126" height="126" />
+              <blockquote>{hero.quote}</blockquote>
+              <figcaption>{hero.name}</figcaption>
+            </figure>
           </div>
         </section>
 
@@ -133,19 +149,20 @@ export function App() {
         <Cost />
 
         <section className="band work over" id="como-trabajo">
-          <Tag n={7}>{ui.tags[6]}</Tag>
-          <div className="split">
+          <img src={images.portrait} alt={ui.portraitAlt} width="980" height="1130" loading="lazy" />
+          <div>
+            <Tag n={7}>{ui.tags[6]}</Tag>
             <h2>{work.title}</h2>
             <p className="lead">{work.lead}</p>
+            <ol>
+              {work.steps.map((s) => (
+                <li key={s.name} className="rise">
+                  <h3>{s.name}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol>
-            {work.steps.map((s) => (
-              <li key={s.name} className="rise">
-                <h3>{s.name}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <div className="strip light over" aria-hidden="true">

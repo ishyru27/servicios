@@ -4,7 +4,7 @@
   --ink: #f1f5f3;
   --soft: #a3b3ad;
   --line: #2a3834;
-  --lime: #d3f34b;
+  --lime: #b4d4bc;
   --night: #0d1513;
   --gutter: max(5vw, 18px);
   --out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -49,19 +49,29 @@ img { display: block; max-width: 100%; }
 .nav a[aria-current] { color: var(--night); }
 .mark { position: absolute; left: 0; top: 5px; height: 44px; border-radius: 22px; background: var(--lime); transition: transform 0.55s var(--out), width 0.55s var(--out); }
 
-/* Portada: fondo, nombre, silueta y texto en capas */
-.hero {
-  --size: clamp(38px, min(5.2vw, 9.6vh), 92px);
-  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
-  min-height: clamp(600px, 100svh, 1100px); padding: 92px var(--gutter) 44px; overflow: hidden; color: var(--ink);
-  background: radial-gradient(circle at 72% 45%, #24332e, #101a17 75%);
-}
-h1 { font-size: var(--size); line-height: 0.95; font-weight: 650; letter-spacing: -0.045em; text-wrap: balance; }
-.offer { position: relative; display: grid; gap: 18px; max-width: 43vw; animation: enter 0.9s var(--out) both; }
-.portrait { position: absolute; top: 0; right: 0; width: 50vw; height: 100%; object-fit: cover; object-position: 36% 30%; animation: fade 1.2s 0.1s var(--out) both; }
-.pitch { position: relative; display: grid; gap: 16px; max-width: min(38vw, 480px); animation: enter 1s 0.35s var(--out) both; }
-.pitch .actions { margin-top: 8px; }
-@keyframes fade { from { opacity: 0; } }
+/* Portada: título y datos arriba, tres tarjetas abajo */
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(40px, 5vw, 72px) clamp(40px, 7vw, 120px); padding: clamp(116px, 11vw, 168px) var(--gutter) clamp(84px, 8vw, 128px); color: var(--ink); background: linear-gradient(#101a17, #1b2925 70%, #16211d); }
+h1 { margin-top: 20px; font-size: clamp(42px, 6.3vw, 112px); line-height: 0.98; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; }
+.offer { animation: enter 0.9s var(--out) both; }
+.pitch { display: grid; align-content: end; gap: 22px; font-size: clamp(18px, 1.5vw, 21px); animation: enter 1s 0.15s var(--out) both; }
+.pitch .actions { align-items: center; }
+.years { display: flex; align-items: center; gap: 16px; max-width: 300px; font-weight: 600; line-height: 1.25; }
+.years strong { margin-right: 14px; font-size: clamp(76px, 7.4vw, 124px); line-height: 0.8; font-weight: 600; letter-spacing: -0.05em; color: var(--lime); }
+.cards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); animation: enter 1s 0.3s var(--out) both; }
+.card { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(360px, 34vw, 540px); padding: clamp(22px, 2.2vw, 34px); overflow: hidden; border-radius: clamp(22px, 2.2vw, 34px); color: #0d1513; text-decoration: none; }
+.card strong, .card blockquote { margin: 0; font-size: clamp(25px, 2.3vw, 38px); line-height: 1.14; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+.first { background: var(--lime); }
+.first .soft { color: #0d1513; font-weight: 600; }
+.first strong { margin: auto 0 84px; }
+.photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transition: transform 0.9s var(--out); }
+.photo:hover > img { transform: scale(1.04); }
+.quote { margin: 0; background: #eef3ec; }
+.quote img { width: 64px; height: 64px; border-radius: 50%; }
+.quote blockquote { margin: auto 0 28px; }
+.quote figcaption { font-weight: 600; }
+.arrow { position: absolute; right: clamp(18px, 1.8vw, 28px); bottom: clamp(18px, 1.8vw, 28px); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #0d1513; color: #fff; transition: transform 0.45s var(--out); }
+.photo .arrow { background: #fff; color: #0d1513; }
+.card:hover .arrow { transform: translateX(6px); }
 @keyframes enter { from { opacity: 0; transform: translateY(46px); } }
 
 /* Lo que tenés y lo que necesitás, en una frase que se completa sola */
@@ -267,12 +277,13 @@ h1 { font-size: var(--size); line-height: 0.95; font-weight: 650; letter-spacing
 
 
 /* Cómo trabajo */
-.work { background: #98431f; color: #fff; }
-.work .split { align-items: end; }
-.work ol { counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: clamp(44px, 6vw, 88px); }
-.work li { counter-increment: step; padding-top: 22px; border-top: 2px solid rgb(255 255 255 / 0.45); }
-.work li::before { content: counter(step); display: block; margin-bottom: clamp(18px, 3vw, 44px); font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 600; letter-spacing: -0.05em; }
-.work li p { max-width: 380px; margin-top: 12px; font-size: clamp(17px, 1.4vw, 20px); }
+.work { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(36px, 6vw, 96px); align-items: center; background: #98431f; color: #fff; }
+.work img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 40% 50%; border-radius: clamp(22px, 2.6vw, 36px); }
+.work .lead { max-width: 24em; margin-top: 20px; }
+.work ol { counter-reset: step; margin-top: clamp(30px, 3.6vw, 56px); }
+.work li { counter-increment: step; display: grid; grid-template-columns: clamp(52px, 5vw, 76px) minmax(0, 1fr); padding: 20px 0; border-top: 2px solid rgb(255 255 255 / 0.45); }
+.work li::before { content: counter(step); grid-row: span 2; font-size: clamp(44px, 4.2vw, 64px); line-height: 0.9; font-weight: 600; letter-spacing: -0.05em; }
+.work li p { max-width: 440px; margin-top: 8px; font-size: clamp(17px, 1.4vw, 20px); }
 
 .contact { background: var(--night); color: #fff; --soft: #a3b3ad; }
 .contact h2 { font-size: clamp(64px, 15vw, 230px); }
@@ -305,15 +316,13 @@ h1 { font-size: var(--size); line-height: 0.95; font-weight: 650; letter-spacing
   .map { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .map > div:first-child { grid-column: 1 / -1; }
   .contact { padding-bottom: 104px; }
-  .hero { --size: clamp(38px, 11.5vw, 84px); padding-bottom: 0; justify-content: flex-start; gap: 24px; }
-  .offer { max-width: 640px; }
-  .pitch { order: 2; max-width: 540px; }
-  .portrait { order: 3; position: static; width: calc(100% + 2 * var(--gutter)); max-width: none; height: auto; max-height: 120vw; margin: auto calc(var(--gutter) * -1) 0; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-top: 104px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card { min-height: 270px; }
+  .photo { min-height: 0; aspect-ratio: 4 / 5; }
   .product .split { gap: 14px; }
   .phone { justify-content: start; }
-  .work ol { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-  .work li { display: grid; grid-template-columns: 58px minmax(0, 1fr); }
-  .work li::before { grid-row: span 2; margin: 0; }
+  .work { grid-template-columns: minmax(0, 1fr); }
   .panels { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .screens { grid-template-columns: repeat(3, min(64vw, 260px)); justify-content: start; gap: 16px; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 18px; overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); }
   .screens figure { scroll-snap-align: start; }
@@ -337,7 +346,6 @@ h1 { font-size: var(--size); line-height: 0.95; font-weight: 650; letter-spacing
     .contact h2 { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
 
     @media (min-width: 861px) and (min-height: 600px) {
-      .hero h1 { animation: drift linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
       .vision { height: 260vh; view-timeline: --vision; }
       .pin { position: sticky; top: 0; height: 100vh; padding-block: 84px 32px; }
       .phone { position: relative; display: block; justify-self: center; height: min(74vh, 720px); aspect-ratio: 540 / 1200; }
@@ -359,7 +367,6 @@ h1 { font-size: var(--size); line-height: 0.95; font-weight: 650; letter-spacing
 @keyframes stand { 0% { opacity: 0; } 35% { opacity: 1; } from { transform: translateY(90px) rotateX(24deg) rotateY(var(--tilt)) scale(0.86); } }
 @keyframes slide { from { transform: translateX(-12%); } }
 @keyframes strip { from { transform: translateX(4vw); } to { transform: translateX(-46%); } }
-@keyframes drift { to { transform: translateY(16vh); } }
 @keyframes reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes hide { to { opacity: 0; } }
 @keyframes scan { 0% { top: 0; opacity: 1; } 97% { opacity: 1; } 100% { top: 100%; opacity: 0; } }

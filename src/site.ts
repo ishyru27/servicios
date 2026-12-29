@@ -11,6 +11,7 @@ export const matchpointUrl = 'https://usematchpoint.com/inicio'
 export const images = {
   portrait: file('luis-carvajal-cancha.webp'),
   face: file('luis-cara.webp'),
+  meeting: file('luis-reunion.webp'),
   shop: file('taconeria.webp'),
   stock: file('geristock.webp'),
   panels: ['matchpoint-club.webp', 'matchpoint-profesor.webp'].map(file),

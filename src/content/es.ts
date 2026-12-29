@@ -2,6 +2,10 @@ const hero = {
   name: 'Luis Carvajal Salazar',
   title: 'Software a medida para tu club, tu local o tu empresa',
   text: 'Te ayudo a responder WhatsApp, vender por internet y dejar de cargar todo dos veces. Vos me contás el problema y yo construyo la solución.',
+  years: '6',
+  yearsLabel: 'años de experiencia haciendo software',
+  card: 'Que tu WhatsApp conteste aunque estés ocupado',
+  quote: 'Primero entiendo qué te hace perder tiempo. Después programo.',
 }
 
 const businesses = ['un club', 'un local', 'un consultorio', 'una empresa', 'un hotel']
@@ -161,9 +165,8 @@ const ui = {
   nav: 'Principal',
   language: 'Idioma',
   links: { servicios: 'Servicios', ejemplos: 'Ejemplos', 'como-trabajo': 'Cómo trabajo', contacto: 'Contacto' },
+  meetingAlt: 'Luis en una mesa de trabajo, conversando',
   portraitAlt: 'Luis Carvajal Salazar en un estadio de tenis',
-  start: 'Contame qué necesitás',
-  seeServices: 'Ver servicios',
   have: 'Tengo',
   want: 'y necesito',
   startWith: 'Empezaría por esto:',
