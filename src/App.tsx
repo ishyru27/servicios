@@ -1,14 +1,18 @@
 import { useState } from 'react'
 import { Choice } from './Choice'
 import { Cost } from './Cost'
+import { Footer } from './Footer'
+import { Industries } from './Industries'
 import { Languages } from './Languages'
+import { LinkedIn } from './LinkedIn'
 import { Nav } from './Nav'
 import { Services } from './Services'
+import { Tag } from './Tag'
 import { useContent } from './language'
-import { chat, images, matchpointUrl } from './site'
+import { chat, images, linkedin, matchpointUrl } from './site'
 
 export function App() {
-  const { hero, businesses, needs, matchpoint, vision, fit, work, ui, message } = useContent()
+  const { hero, businesses, needs, matchpoint, vision, fit, work, services, ui, message } = useContent()
   // Se guarda la posición, así lo elegido se mantiene al cambiar de idioma
   const [business, setBusiness] = useState(0)
   const [need, setNeed] = useState(0)
@@ -31,6 +35,7 @@ export function App() {
             <div className="actions">
               <a className="button" href="#empezar">{ui.start}</a>
               <a className="button plain" href="#servicios">{ui.seeServices}</a>
+              <a className="round" href={linkedin} aria-label="LinkedIn" {...whatsapp}><LinkedIn /></a>
             </div>
           </div>
         </section>
@@ -47,12 +52,14 @@ export function App() {
         </section>
 
         <section className="band services light over" id="servicios">
+          <Tag n={1}>{ui.tags[0]}</Tag>
           <h2>{ui.servicesTitle}</h2>
           <Services />
         </section>
 
         <div id="ejemplos">
           <section className="band featured over">
+            <Tag n={2}>{ui.tags[1]}</Tag>
             <div className="split">
               <h2>Matchpoint</h2>
               <div>
@@ -82,9 +89,12 @@ export function App() {
             </div>
           </section>
 
-          <section className="vision">
+          <Industries />
+
+          <section className="vision" id="tennis-vision">
             <div className="pin band">
               <div>
+                <Tag n={4}>{ui.tags[3]}</Tag>
                 <h2>Tennis Vision</h2>
                 <p className="lead">{vision.lead}</p>
                 <p>{vision.text}</p>
@@ -105,6 +115,7 @@ export function App() {
         </div>
 
         <section className="band fit light over">
+          <Tag n={5}>{ui.tags[4]}</Tag>
           <div className="split">
             <h2>{fit.title}</h2>
             <p className="lead">{fit.lead}</p>
@@ -122,6 +133,7 @@ export function App() {
         <Cost />
 
         <section className="band work over" id="como-trabajo">
+          <Tag n={7}>{ui.tags[6]}</Tag>
           <div className="split">
             <h2>{work.title}</h2>
             <p className="lead">{work.lead}</p>
@@ -135,15 +147,13 @@ export function App() {
             ))}
           </ol>
         </section>
+
+        <div className="strip light over" aria-hidden="true">
+          <p>{services.map((x) => <span key={x.name}>{x.name}</span>)}</p>
+        </div>
       </main>
 
-      <footer className="band contact over" id="contacto">
-        <h2>{ui.contactTitle}</h2>
-        <div className="big-links">
-          <a href={link} {...whatsapp}><span>WhatsApp</span></a>
-        </div>
-        <p className="soft">{hero.name}, {ui.place}</p>
-      </footer>
+      <Footer whatsapp={link} />
 
       <a className="float" href={link} {...whatsapp} aria-label={ui.write}>
         <img src={images.face} alt="" width="126" height="126" />

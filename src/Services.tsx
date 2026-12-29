@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Bars } from './Bars'
 import { useContent } from './language'
 import { images } from './site'
 
@@ -17,7 +18,14 @@ export function Services() {
         {demo.sync.rows.map((r) => <tr key={r.name}><th scope="row">{r.name}</th><td>{r.stock}</td><td>{r.stock}</td></tr>)}
       </tbody>
     </table>,
+    <ol key="flow" className="flow">
+      {demo.flow.map((step) => <li key={step}>{step}</li>)}
+    </ol>,
     <img key="web" src={images.panels[0]} alt={ui.panelAlt} width="1500" height="938" loading="lazy" />,
+    <div key="report" className="report">
+      <dl>{demo.report.totals.map((t) => <div key={t.name}><dt>{t.name}</dt><dd>{t.value}</dd></div>)}</dl>
+      <Bars title={demo.report.title} bars={demo.report.values.map((value, i) => ({ value, text: String(value), label: demo.report.days[i] }))} />
+    </div>,
     <img key="app" className="tall" src={images.phones[0]} alt={ui.phoneAlt} width="640" height="1391" loading="lazy" />,
     <img key="camera" className="tall" src={images.vision[0]} alt="Tennis Vision" width="540" height="1200" loading="lazy" />,
   ]
