@@ -1,81 +1,81 @@
 import { useState } from 'react'
 import { Choice } from './Choice'
+import { Cost } from './Cost'
+import { Languages } from './Languages'
 import { Nav } from './Nav'
-import { businesses, chat, hero, matchpoint, me, needs, services, vision } from './content'
+import { Services } from './Services'
+import { useContent } from './language'
+import { chat, images, matchpointUrl } from './site'
 
 export function App() {
-  const [business, setBusiness] = useState(businesses[0])
-  const [need, setNeed] = useState(needs[0])
-  const message = `Hola Luis, tengo ${business} y necesito ${need.label}. ¿Lo charlamos?`
+  const { hero, businesses, needs, matchpoint, vision, fit, work, ui, message } = useContent()
+  // Se guarda la posición, así lo elegido se mantiene al cambiar de idioma
+  const [business, setBusiness] = useState(0)
+  const [need, setNeed] = useState(0)
+  const link = chat(message(businesses[business], needs[need].label))
   const whatsapp = { target: '_blank', rel: 'noreferrer' }
 
   return (
     <>
       <Nav />
+      <Languages />
       <main>
         <section className="hero" id="inicio">
           <div className="offer">
             <p className="lead">{hero.name}</p>
             <h1>{hero.title}</h1>
           </div>
-          <img className="portrait" src={hero.photo} alt="Luis Carvajal Salazar en un estadio de tenis" width="980" height="1130" />
+          <img className="portrait" src={images.portrait} alt={ui.portraitAlt} width="980" height="1130" />
           <div className="pitch">
             <p>{hero.text}</p>
             <div className="actions">
-              <a className="button" href="#empezar">Contame qué necesitás</a>
-              <a className="button plain" href="#servicios">Ver servicios</a>
+              <a className="button" href="#empezar">{ui.start}</a>
+              <a className="button plain" href="#servicios">{ui.seeServices}</a>
             </div>
           </div>
         </section>
 
         <section className="band picker" id="empezar">
           <div className="sentence">
-            <Choice label="Tengo" options={businesses} value={business} onChange={setBusiness} />{' '}
-            <Choice label="y necesito" options={needs.map((n) => n.label)} value={need.label} onChange={(v) => setNeed(needs.find((n) => n.label === v) ?? needs[0])} />
+            <Choice label={ui.have} options={businesses} value={business} onChange={setBusiness} />{' '}
+            <Choice label={ui.want} options={needs.map((n) => n.label)} value={need} onChange={setNeed} />
           </div>
           <div className="answer">
-            <p aria-live="polite"><strong>Empezaría por esto:</strong> {need.start}</p>
-            <a className="button" href={chat(message)} {...whatsapp}>Escribime por WhatsApp</a>
+            <p aria-live="polite"><strong>{ui.startWith}</strong> {needs[need].start}</p>
+            <a className="button" href={link} {...whatsapp}>{ui.write}</a>
           </div>
         </section>
 
-        <section className="band services" id="servicios">
-          <h2>Qué puedo hacer por vos</h2>
-          <ul>
-            {services.map((s) => (
-              <li key={s.name} className="rise">
-                <h3>{s.name}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ul>
+        <section className="band services light over" id="servicios">
+          <h2>{ui.servicesTitle}</h2>
+          <Services />
         </section>
 
         <div id="ejemplos">
-          <section className="band featured">
+          <section className="band featured over">
             <div className="split">
               <h2>Matchpoint</h2>
               <div>
                 <p className="lead">{matchpoint.lead}</p>
                 <p>{matchpoint.text}</p>
-                <a className="button" href={matchpoint.url}>Visitar usematchpoint.com</a>
+                <a className="button" href={matchpointUrl}>{ui.visit}</a>
               </div>
             </div>
             <div className="panels">
-              {matchpoint.panels.map((s) => (
-                <figure key={s.src} className="rise">
-                  <img src={s.src} alt={`Panel web de Matchpoint: ${s.name.toLowerCase()}`} width="1500" height="938" loading="lazy" />
+              {matchpoint.panels.map((s, i) => (
+                <figure key={images.panels[i]} className="rise">
+                  <img src={images.panels[i]} alt={`${ui.panelAlt}: ${s.name.toLowerCase()}`} width="1500" height="938" loading="lazy" />
                   <figcaption><strong>{s.name}</strong> {s.text}</figcaption>
                 </figure>
               ))}
             </div>
             <div className="product split">
-              <h3>Y el jugador, desde su teléfono</h3>
+              <h3>{ui.playerTitle}</h3>
             </div>
             <div className="screens">
-              {matchpoint.phones.map((s) => (
-                <figure key={s.src}>
-                  <img src={s.src} alt={`App móvil de Matchpoint: ${s.name.toLowerCase()}`} width="640" height="1391" loading="lazy" />
+              {matchpoint.phones.map((s, i) => (
+                <figure key={images.phones[i]}>
+                  <img src={images.phones[i]} alt={`${ui.phoneAlt}: ${s.name.toLowerCase()}`} width="640" height="1391" loading="lazy" />
                   <figcaption><strong>{s.name}</strong> {s.text}</figcaption>
                 </figure>
               ))}
@@ -89,12 +89,12 @@ export function App() {
                 <p className="lead">{vision.lead}</p>
                 <p>{vision.text}</p>
                 <p className="soft note">{vision.note}</p>
-                <a className="button" href={chat(vision.message)} {...whatsapp}>Quiero probarlo</a>
+                <a className="button" href={chat(vision.message)} {...whatsapp}>{ui.tryIt}</a>
               </div>
               <div className="phone">
-                {vision.shots.map((s) => (
-                  <figure key={s.src}>
-                    <img src={s.src} alt={`Tennis Vision: ${s.text.toLowerCase()}`} width="540" height="1200" loading="lazy" />
+                {vision.shots.map((s, i) => (
+                  <figure key={images.vision[i]}>
+                    <img src={images.vision[i]} alt={`Tennis Vision: ${s.text.toLowerCase()}`} width="540" height="1200" loading="lazy" />
                     <figcaption>{s.text}</figcaption>
                   </figure>
                 ))}
@@ -104,25 +104,51 @@ export function App() {
           </section>
         </div>
 
-        <section className="about" id="quien-soy">
-          <div className="band split">
-            <h2>{me.title}</h2>
-            <div>
-              <p className="lead">{me.lead}</p>
-              <p>{me.text}</p>
-            </div>
+        <section className="band fit light over">
+          <div className="split">
+            <h2>{fit.title}</h2>
+            <p className="lead">{fit.lead}</p>
           </div>
-          <img src={me.photo} alt="Luis por pegarle a la pelota en una cancha de polvo de ladrillo, de noche" width="1290" height="556" loading="lazy" />
+          <div className="sides">
+            {fit.sides.map((side) => (
+              <div key={side.name} className="rise">
+                <h3>{side.name}</h3>
+                <ul>{side.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <Cost />
+
+        <section className="band work over" id="como-trabajo">
+          <div className="split">
+            <h2>{work.title}</h2>
+            <p className="lead">{work.lead}</p>
+          </div>
+          <ol>
+            {work.steps.map((s) => (
+              <li key={s.name} className="rise">
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
       </main>
 
-      <footer className="band contact" id="contacto">
-        <h2>Hablemos</h2>
+      <footer className="band contact over" id="contacto">
+        <h2>{ui.contactTitle}</h2>
         <div className="big-links">
-          <a href={chat(message)} {...whatsapp}><span>WhatsApp</span></a>
+          <a href={link} {...whatsapp}><span>WhatsApp</span></a>
         </div>
-        <p className="soft">Luis Carvajal Salazar, Buenos Aires</p>
+        <p className="soft">{hero.name}, {ui.place}</p>
       </footer>
+
+      <a className="float" href={link} {...whatsapp} aria-label={ui.write}>
+        <img src={images.face} alt="" width="126" height="126" />
+        <span>{ui.writeShort}</span>
+      </a>
     </>
   )
 }

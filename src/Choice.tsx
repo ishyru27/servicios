@@ -1,9 +1,13 @@
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 
-type Props = { label: string; options: string[]; value: string; onChange: (value: string) => void }
+type Props = {
+  label: string; options: string[]; value: number; onChange: (index: number) => void
+  /** Para el selector de idioma: dibujos, texto corto en el botón y posición fija en la pantalla. */
+  icons?: ReactNode[]; short?: string; fixed?: boolean
+}
 
 /** Menú desplegable propio, que se maneja igual que el del sistema: mouse, dedo o teclado. */
-export function Choice({ label, options, value, onChange }: Props) {
+export function Choice({ label, options, value, onChange, icons, short, fixed }: Props) {
   const id = useId()
   const [open, setOpen] = useState(false)
   const [focused, setFocused] = useState(0)
@@ -12,20 +16,20 @@ export function Choice({ label, options, value, onChange }: Props) {
   // Si no entra a la derecha, se corre; si no entra abajo, la página baja
   useLayoutEffect(() => {
     const el = list.current
-    if (!open || !el) return
+    if (!open || !el || fixed) return
     el.style.left = '0px'
     const over = el.getBoundingClientRect().right - (document.documentElement.clientWidth - 14)
     if (over > 0) el.style.left = `${-over}px`
     el.scrollIntoView({ block: 'nearest' })
-  }, [open])
+  }, [open, fixed])
 
   function show() {
-    setFocused(options.indexOf(value))
+    setFocused(value)
     setOpen(true)
   }
 
   function pick(index: number) {
-    onChange(options[index])
+    onChange(index)
     setOpen(false)
   }
 
@@ -63,19 +67,22 @@ export function Choice({ label, options, value, onChange }: Props) {
 
   return (
     <>
-      <span id={`${id}-label`}>{label}</span>{' '}
+      <span id={`${id}-label`} className={fixed ? 'unseen' : undefined}>{label}</span>{' '}
       <span className="choice">
         <button
           type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-list`}
           aria-labelledby={`${id}-label ${id}-value`} aria-activedescendant={open ? `${id}-${focused}` : undefined}
           onClick={onClick} onKeyDown={onKeyDown} onBlur={() => setOpen(false)}
         >
-          <span id={`${id}-value`}>{value}</span>
+          {icons?.[value]}
+          {short && <span aria-hidden="true">{short}</span>}
+          <span id={`${id}-value`} className={short ? 'unseen' : undefined}>{options[value]}</span>
         </button>
         <ul id={`${id}-list`} role="listbox" aria-labelledby={`${id}-label`} hidden={!open} ref={list} onMouseDown={(e) => e.preventDefault()}>
           {options.map((o, i) => (
-            <li key={o} id={`${id}-${i}`} role="option" aria-selected={o === value} className={i === focused ? 'on' : undefined} onMouseEnter={() => setFocused(i)} onClick={() => pick(i)}>
-              {o}
+            <li key={o} id={`${id}-${i}`} role="option" aria-selected={i === value} className={i === focused ? 'on' : undefined} onMouseEnter={() => setFocused(i)} onClick={() => pick(i)}>
+              {icons?.[i]}
+              <span>{o}</span>
             </li>
           ))}
         </ul>
