@@ -7,5 +7,6 @@ export default defineConfig(({ command, mode }) => {
   if (command === 'build' && !/^\d{10,15}$/.test(VITE_WHATSAPP ?? '')) {
     throw new Error('Falta VITE_WHATSAPP: el número con código de país, solo dígitos.')
   }
-  return { base: '/servicios/', plugins: [react()] }
+  // Rutas relativas al construir: sirve igual en el dominio propio y en github.io/servicios
+  return { base: command === 'build' ? './' : '/servicios/', plugins: [react()] }
 })
